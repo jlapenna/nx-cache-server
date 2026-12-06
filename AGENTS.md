@@ -13,6 +13,12 @@ for the task.
 - Use `docs/README.md` to find the durable documentation for the task.
 - Keep the primary checkout on clean `main`; the development skill defines
   the linked-worktree workflow.
+- Claude Code cloud session: before installing dependencies, call the
+  session's `add_repo` tool for `jlapenna/repo-tools` with
+  `access: "push"`. The session's GitHub proxy serves a source tarball only
+  for an attached repository, so `pnpm install` otherwise fails with
+  `ERR_PNPM_FETCH_403` on `codeload.github.com`. Read access does not attach
+  it, and no network setting lifts the block.
 
 ## Task Routes
 
