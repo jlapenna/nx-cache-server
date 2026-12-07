@@ -16,7 +16,7 @@
     "verify:ruleset": "./tools/github-ruleset-root.test.sh"
   },
   "devDependencies": {
-    "@jlapenna/repo-tools": "github:jlapenna/repo-tools#v4.20.2",
+    "@jlapenna/repo-tools": "github:jlapenna/repo-tools#v4.20.3",
     "husky": "^9.1.7",
     "nx": "24.1.1"
   },
