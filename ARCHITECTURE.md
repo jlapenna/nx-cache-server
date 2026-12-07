@@ -34,7 +34,7 @@ library owns HTTP, streaming, filesystem, and cryptographic operations.
 | Nx task graph | `apps/nx-cache-server/project.json`, `package.json` | `npm run verify` |
 | Contributor workflow | `.agents/skills/nx-cache-server-dev/`, `CONTRIBUTING.md` | hooks and protected PR checks |
 | Production desired state | Homelab repository | Homelab validation and reconciliation |
-| GitHub protection | `infra/github-ruleset/` | repository validation and protected merge |
+| GitHub protection | Homelab repository (`terraform/github_rulesets.tf`) | Homelab validation and reconciliation |
 
 ## Security Boundaries
 

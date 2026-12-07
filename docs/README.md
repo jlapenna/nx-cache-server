@@ -9,7 +9,7 @@ Start with the smallest document that owns the question.
 | Contribute changes | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 | Report or evaluate security issues | [`../SECURITY.md`](../SECURITY.md) |
 | Follow the agent development workflow | [`../.agents/skills/nx-cache-server-dev/SKILL.md`](../.agents/skills/nx-cache-server-dev/SKILL.md) |
-| Inspect repository protection ownership | [`../infra/github-ruleset/README.md`](../infra/github-ruleset/README.md) |
+| Inspect repository protection ownership | [Homelab `terraform/github_rulesets.tf`](https://github.com/jlapenna/homelab/blob/main/terraform/github_rulesets.tf) |
 
 Runtime behavior belongs beside the service in `apps/nx-cache-server/`:
 

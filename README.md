@@ -153,13 +153,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 
 ## GitHub ruleset
 
-The repository's `Protect main` policy is declared in
-[`infra/github-ruleset`](infra/github-ruleset/). It is intentionally separate
-from application infrastructure and contains no credentials or backend
-location. Homelab retains the trusted GitHub and GCP identities, supplies this
-root's isolated GCS state prefix, and runs approved plans plus scheduled drift
-checks. Repository CI initializes and validates the root without reading live
-state.
+The repository's `Protect main` policy is declared and applied by Homelab
+([`terraform/github_rulesets.tf`](https://github.com/jlapenna/homelab/blob/main/terraform/github_rulesets.tf)). This repository holds no Terraform
+for it.
 
 ## Optional integrity canary
 
