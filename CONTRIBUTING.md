@@ -11,8 +11,8 @@ Codex and Claude sessions use the repository hook configuration in
 or `gh issue edit` are checked for the `agent-lcars-bot` issue claim and
 matching tmux title before hands-on work continues.
 
-Pull requests into `main` must pass `verify`, `validate / repository validation`,
-and `repository-owned Terraform`. The PR also needs one approving review of its
+Pull requests into `main` must pass `verify` and
+`validate / repository validation`. The PR also needs one approving review of its
 current head; a new commit dismisses a stale approval. A plain comment does not count.
 Resolve review threads before merging. The ruleset also requires linear
 history and prevents force pushes and branch deletion.

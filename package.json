@@ -12,8 +12,7 @@
     "prepare": "husky",
     "lint": "nx run nx-cache-server:lint",
     "test": "nx run nx-cache-server:test",
-    "verify": "nx run-many -t lint,test --projects=nx-cache-server && npm run verify:ruleset",
-    "verify:ruleset": "./tools/github-ruleset-root.test.sh"
+    "verify": "nx run-many -t lint,test --projects=nx-cache-server"
   },
   "devDependencies": {
     "@jlapenna/repo-tools": "github:jlapenna/repo-tools#v4.21.5",

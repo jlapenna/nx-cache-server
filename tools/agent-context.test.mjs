@@ -39,7 +39,6 @@ test('documentation index points to files that exist', async () => {
     'CONTRIBUTING.md',
     'SECURITY.md',
     '.agents/skills/nx-cache-server-dev/SKILL.md',
-    'infra/github-ruleset/README.md',
   ]) {
     await assert.doesNotReject(read(path), `missing indexed file: ${path}`);
     assert.ok(index.includes(path.split('/').at(-1)));
