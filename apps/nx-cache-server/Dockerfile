@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+FROM node:26.15.0-alpine@sha256:38eba8855d314daed6a3d27f7070df4e4f9c6e2762a7c625f9212da9fa342f3a
 
 # wget ships in busybox; used by the compose healthcheck.
 # The server runs directly on Node and has no runtime dependencies. Remove the
