@@ -15,7 +15,7 @@
     "verify": "nx run-many -t lint,test --projects=nx-cache-server"
   },
   "devDependencies": {
-    "@jlapenna/repo-tools": "github:jlapenna/repo-tools#v4.26.3",
+    "@jlapenna/repo-tools": "github:jlapenna/repo-tools#v4.26.4",
     "husky": "^9.1.7",
     "nx": "24.1.1"
   },
