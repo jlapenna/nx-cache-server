@@ -122,9 +122,11 @@ low-cardinality HTTP result and latency metrics, published-cache entry/byte
 gauges, prune eviction/error counters, and the server start time. Cache hashes,
 paths, token names, and token values are never emitted as metric labels.
 
-The included homelab configuration scrapes
-`picard.lan.jlapenna.net:3123/metrics` (clients use the `nx-cache.lan.jlapenna.net` role alias) every 15 seconds with the
-`nx-cache-server` job.
+Homelab's Prometheus scrapes the deployed server through its Caddy route,
+`https://nx-cache.lan.jlapenna.net/metrics`, as the `nx-cache-server` job.
+Homelab owns that configuration
+([`observability/prometheus/prometheus.yml`](https://github.com/jlapenna/homelab/blob/main/observability/prometheus/prometheus.yml));
+this repository contains none.
 
 ## Development and test
 
