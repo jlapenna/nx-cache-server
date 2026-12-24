@@ -97,18 +97,7 @@ function parseConfig(env) {
   };
 }
 
-let config = {
-  port: 3000,
-  cacheDir: '/data',
-  accessToken: undefined,
-  readOnlyAccessToken: undefined,
-  tokensFile: undefined,
-  maxCacheGb: 50,
-  maxAgeDays: 14,
-  pruneIntervalMs: 60 * 60 * 1000,
-  orphanTmpMaxAgeMs: 60 * 60 * 1000,
-  mtimeRefreshIntervalMs: 60 * 1000,
-};
+let config = parseConfig({});
 
 // The server deliberately has no runtime dependencies, including a Prometheus
 // client. Keep these metrics to bounded label sets: arbitrary cache hashes,
