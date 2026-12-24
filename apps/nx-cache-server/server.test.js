@@ -23,51 +23,14 @@ let port;
 
 beforeEach(async () => {
   cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nx-cache-server-test-'));
-  logs = [];
-
-  let output = '';
-  let resolveReady;
-  let rejectReady;
-  const ready = new Promise((resolve, reject) => {
-    resolveReady = resolve;
-    rejectReady = reject;
-  });
-  child = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
-    env: {
-      ...process.env,
-      PORT: '0',
-      CACHE_DIR: cacheDir,
-      NX_CACHE_ACCESS_TOKEN: WRITE_TOKEN,
-      NX_CACHE_READ_ONLY_ACCESS_TOKEN: READ_TOKEN,
-      PRUNE_INTERVAL_MS: '60000',
-    },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  const readLogs = (chunk) => {
-    output += chunk;
-    const lines = output.split('\n');
-    output = lines.pop();
-    for (const line of lines) {
-      if (!line) continue;
-      const record = JSON.parse(line);
-      logs.push(record);
-      if (record.event === 'server_started') {
-        port = record.port;
-        resolveReady();
-      }
-    }
-  };
-  child.stdout.on('data', readLogs);
-  child.stderr.on('data', readLogs);
-  child.once('exit', (code) => {
-    rejectReady(new Error(`cache server exited before startup (${code})`));
-  });
-  await ready;
+  ({ proc: child, port, logs } = await spawnServer({
+    NX_CACHE_ACCESS_TOKEN: WRITE_TOKEN,
+    NX_CACHE_READ_ONLY_ACCESS_TOKEN: READ_TOKEN,
+  }));
 });
 
 afterEach(async () => {
-  child.kill('SIGTERM');
-  await new Promise((resolve) => child.once('exit', resolve));
+  await stopServer(child);
   fs.rmSync(cacheDir, { recursive: true, force: true });
 });
 
@@ -115,10 +78,10 @@ async function waitForTempFiles(count) {
   assert.fail(`timed out waiting for ${count} temporary cache file(s)`);
 }
 
-async function waitForLog(predicate) {
+async function waitForLog(predicate, targetLogs = logs) {
   const deadline = Date.now() + 2000;
   while (Date.now() < deadline) {
-    const record = logs.find(predicate);
+    const record = targetLogs.find(predicate);
     if (record) return record;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
@@ -621,16 +584,10 @@ test('token-map mode: access logs attribute requests to the matched name', async
       headers: { authorization: 'Bearer writer-token' },
       body: 'value',
     });
-    const deadline = Date.now() + 2000;
-    let record;
-    while (Date.now() < deadline) {
-      record = mapLogs.find(
-        (entry) => entry.event === 'cache_request' && entry.hash === 'attributed',
-      );
-      if (record) break;
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    }
-    assert.ok(record, 'expected a cache_request log for the attributed hash');
+    const record = await waitForLog(
+      (entry) => entry.event === 'cache_request' && entry.hash === 'attributed',
+      mapLogs,
+    );
     assert.equal(record.tokenName, 'build-ci');
   } finally {
     await stopServer(proc);
@@ -807,14 +764,10 @@ test('async prune removes stale orphaned temp files while keeping fresh ones and
     ORPHAN_TMP_MAX_AGE_MS: '1000',
   });
   try {
-    const deadline = Date.now() + 2000;
-    let pruneRecord;
-    while (Date.now() < deadline) {
-      pruneRecord = pruneLogs.find((entry) => entry.event === 'cache_prune');
-      if (pruneRecord) break;
-      await new Promise((resolve) => setTimeout(resolve, 10));
-    }
-    assert.ok(pruneRecord, 'expected a cache_prune log record');
+    const pruneRecord = await waitForLog(
+      (entry) => entry.event === 'cache_prune',
+      pruneLogs,
+    );
     assert.equal(pruneRecord.orphanTmpRemoved, 1);
     assert.equal(pruneRecord.retainedCount, 1);
     assert.equal(pruneRecord.retainedBytes, 5);

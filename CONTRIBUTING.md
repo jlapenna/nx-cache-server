@@ -7,9 +7,10 @@ worktree for edits, then run `./tools/setup-worktree.sh` there. Use
 `./tools/setup-repo.sh` only when initializing the primary checkout.
 
 Codex and Claude sessions use the repository hook configuration in
-`.codex/hooks.json` and `.claude/settings.json`. Commands using `gh issue view`
-or `gh issue edit` are checked for the `agent-lcars-bot` issue claim and
-matching tmux title before hands-on work continues.
+`.codex/hooks.json` and `.claude/settings.json`. During fleet dispatches,
+commands using `gh issue view` or `gh issue edit` receive an advisory check
+from `fleet-codex-issue-guardrail` when an issue is not assigned to
+`agent-lcars-bot` or (for `edit`) is already closed.
 
 Pull requests into `main` must pass `verify` and
 `validate / repository validation`. The PR also needs one approving review of its
