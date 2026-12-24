@@ -535,6 +535,10 @@ async function prune() {
   }
 }
 
+function endIfOpen(res, status) {
+  if (!res.headersSent && !res.destroyed) res.writeHead(status).end();
+}
+
 const server = http.createServer((req, res) => {
   const startedAt = process.hrtime.bigint();
   metrics.inFlightRequests += 1;
@@ -639,13 +643,13 @@ const server = http.createServer((req, res) => {
     fs.open(file, 'r', (openError, fd) => {
       if (openError?.code === 'ENOENT') {
         result = 'miss';
-        if (!res.headersSent && !res.destroyed) res.writeHead(404).end();
+        endIfOpen(res, 404);
         return;
       }
       if (openError) {
         result = 'read_error';
         log('cache_read_error', { hash, error: openError.message }, 'error');
-        if (!res.headersSent && !res.destroyed) res.writeHead(500).end();
+        endIfOpen(res, 500);
         return;
       }
       if (res.destroyed) {
@@ -665,7 +669,7 @@ const server = http.createServer((req, res) => {
             },
             'error',
           );
-          if (!res.headersSent && !res.destroyed) res.writeHead(500).end();
+          endIfOpen(res, 500);
           return;
         }
         if (res.destroyed) {
@@ -726,14 +730,14 @@ const server = http.createServer((req, res) => {
         result = 'exists';
         sizeBytes = parseContentLength(req.headers['content-length']);
         req.resume();
-        if (!res.headersSent && !res.destroyed) res.writeHead(409).end();
+        endIfOpen(res, 409);
         return;
       }
       if (accessError.code !== 'ENOENT') {
         result = 'write_error';
         log('cache_write_error', { hash, error: accessError.message }, 'error');
         req.resume();
-        if (!res.headersSent && !res.destroyed) res.writeHead(500).end();
+        endIfOpen(res, 500);
         return;
       }
       if (req.destroyed || res.destroyed) {
@@ -765,9 +769,7 @@ const server = http.createServer((req, res) => {
           if (!aborted && pipeError) {
             log('cache_write_error', { hash, error: pipeError.message }, 'error');
           }
-          if (!res.headersSent && !res.destroyed) {
-            res.writeHead(aborted ? 400 : 500).end();
-          }
+          endIfOpen(res, aborted ? 400 : 500);
           return;
         }
 
@@ -776,10 +778,10 @@ const server = http.createServer((req, res) => {
           if (error) {
             result = 'publish_error';
             log('cache_publish_error', { hash, error: error.message }, 'error');
-            if (!res.headersSent && !res.destroyed) res.writeHead(500).end();
+            endIfOpen(res, 500);
           } else if (!published) {
             result = 'exists';
-            if (!res.headersSent && !res.destroyed) res.writeHead(409).end();
+            endIfOpen(res, 409);
           } else {
             result = 'stored';
             metrics.cacheEntries += 1;
@@ -790,7 +792,7 @@ const server = http.createServer((req, res) => {
             }
             // Nx 24.0.6 accepts 200, 409, and 403 from store(); 202 is treated
             // as a misconfigured remote-cache endpoint.
-            if (!res.headersSent && !res.destroyed) res.writeHead(200).end();
+            endIfOpen(res, 200);
           }
         });
       });
