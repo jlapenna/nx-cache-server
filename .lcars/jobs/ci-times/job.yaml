@@ -1,0 +1,12 @@
+version: 1
+uses: ci-times
+triggers:
+  manual: true
+  schedule:
+    cron: '0 2 * * 6'
+    timezone: America/Los_Angeles
+with:
+  workflows: ci.yml validate.yml codeql.yml
+  instructions: >-
+    This repository is public: keep private repository names, hosts and
+    addresses out of commits and PRs.

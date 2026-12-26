@@ -1,0 +1,13 @@
+version: 1
+uses: hindsight-dream
+triggers:
+  manual: true
+  schedule:
+    cron: '40 1 * * *'
+    timezone: America/Los_Angeles
+with:
+  claims: >-
+    the cache API, authentication, storage, metrics and the container
+  instructions: >-
+    This repository is public: keep private repository names, hosts and
+    addresses out of commits and PRs.

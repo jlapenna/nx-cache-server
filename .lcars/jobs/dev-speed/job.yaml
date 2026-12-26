@@ -1,0 +1,12 @@
+version: 1
+uses: dev-speed
+triggers:
+  manual: true
+  schedule:
+    cron: '0 2 * * 4'
+    timezone: America/Los_Angeles
+with:
+  instructions: >-
+    This repository is public: keep private repository names, hosts and
+    addresses out of commits and PRs. The weekly `ci-times` job owns CI
+    regressions.
