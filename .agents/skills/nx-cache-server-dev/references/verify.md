@@ -7,6 +7,11 @@ npm run verify
 docker compose config -q
 ```
 
+A dispatched LCARS runner has no Docker Compose plugin and no Docker daemon, so
+only `npm run verify` can run there. Do not install or retry Docker: CI's
+required `verify` job runs the compose and container checks on every PR. Say in
+the PR that they ran in CI, and confirm that job passed on the current head.
+
 For container or ownership changes, also run the same check CI's `verify`
 job runs (keep each `&&` at a line end; `sh` rejects a line that starts with one):
 
