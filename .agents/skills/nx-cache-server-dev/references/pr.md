@@ -22,6 +22,23 @@ actionable threads are resolved. Confirm
 `gh pr view --json state,mergedAt,mergeCommit` reports an actual merge. Do not
 deploy; Homelab owns rollout.
 
+## Auto-merge `startup_failure`
+
+This repository is public, and GitHub runs `pull_request_target` on a public
+repository only when an Actions event policy allows it. Without one, every such
+`Agent PR Auto-Merge` run ends in `startup_failure`, and the run page says so.
+No change to a PR's code fixes this: the policy is a repository setting that
+needs an administrator. Its `push`, `workflow_run` and scheduled runs still
+work. While the pull request runs fail:
+
+- Arm squash auto-merge yourself; do not wait for the arm on open.
+- When parking a PR, also run `gh pr merge <number> --disable-auto`. The
+  `status:needs-human` label does not disarm it until the next sweep.
+- A Renovate `repo-tools` bump is not re-rendered. If
+  `validate / repository validation` fails on it, check the branch with
+  `npx repo-adopt --check`. Editing a file under `.github/workflows/` still
+  needs the owner's permission.
+
 ## After merge
 
 The path to production is automatic and lives outside this repository, so a
