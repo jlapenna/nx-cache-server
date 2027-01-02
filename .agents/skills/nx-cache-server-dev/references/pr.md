@@ -72,7 +72,5 @@ it merged.
 Verify both filesystem-path and Git-registration absence, and record the
 branch outcome under the shared procedure. If a real guard retains a checkout,
 report its exact path and reason instead of claiming successful cleanup.
-Fast-forward the verified clean primary already on `main` until it equals
-`origin/main`; preserve unrelated work and never switch another session's
-checkout. A primary synchronization blocker is separate from own checkout
+Then run `repo-sync-primary <primary>`, as worktree-hygiene describes. A primary synchronization blocker is separate from own checkout
 removal.
